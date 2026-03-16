@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucciola — Privacy Policy</title>
+    <style>
+        :root {
+            --bg: #FFF8F0;
+            --surface: #FEF4E8;
+            --text: #2E1F0E;
+            --text-secondary: #68543A;
+            --primary: #F4A622;
+            --border: rgba(244, 166, 34, 0.15);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1A1508;
+                --surface: #271F13;
+                --text: #F5EEE4;
+                --text-secondary: #B5AA9B;
+                --primary: #F5B438;
+                --border: rgba(244, 166, 34, 0.2);
+            }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 0 1rem;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 3rem 0 4rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+        .header .app-name {
+            color: var(--primary);
+        }
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 2rem 0 0.75rem;
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+        ul {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        li { margin-bottom: 0.4rem; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .card p { margin-bottom: 0.25rem; }
+        .highlight {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Privacy Policy</h1>
+            <p class="subtitle"><span class="app-name">Lucciola</span> — iOS client for Firefly III</p>
+        </div>
+
+        <p><span class="highlight">Effective date:</span> March 16, 2026</p>
+
+        <p>Lucciola is a native iOS app that connects to your self-hosted <a href="https://www.firefly-iii.org/" rel="noopener">Firefly III</a> personal finance server. This policy explains what data we access, how we use it, and where it goes.</p>
+
+        <div class="card">
+            <p class="highlight">The short version:</p>
+            <p>Your data stays between your device and your own server. We don't collect, store, or transmit any of your data to our servers or any third party. We have no servers.</p>
+        </div>
+
+        <h2>Data We Access</h2>
+
+        <p><span class="highlight">Firefly III server data</span> — Lucciola reads and writes financial data (accounts, transactions, budgets, bills, categories, piggy banks) from your self-hosted Firefly III instance. This data is transmitted directly between your device and your server over HTTPS.</p>
+
+        <p><span class="highlight">Apple Wallet transaction data (FinanceKit)</span> — With your explicit permission, Lucciola reads transaction details (merchant name, amount, currency, date, merchant category code) from Apple Wallet to automatically categorize and log purchases to your Firefly III server. This data is processed locally on your device and sent only to your own server.</p>
+
+        <p><span class="highlight">Authentication credentials</span> — Your server URL, Personal Access Token, or OAuth tokens are stored securely in the iOS Keychain on your device. They are never transmitted anywhere except to your own Firefly III server for authentication.</p>
+
+        <h2>Data We Do Not Collect</h2>
+        <ul>
+            <li>We do not collect personal information</li>
+            <li>We do not use analytics, crash reporting, or tracking of any kind</li>
+            <li>We do not use cookies or advertising identifiers</li>
+            <li>We do not share data with third parties</li>
+            <li>We do not have servers that receive your data</li>
+            <li>We do not store any data outside your device and your own Firefly III server</li>
+        </ul>
+
+        <h2>On-Device Processing</h2>
+        <p>Transaction categorization is performed entirely on your device using a local rule engine. No transaction data is sent to external services for processing, classification, or analysis. Merchant matching and category assignment happen locally before the result is sent to your Firefly III server.</p>
+
+        <h2>FinanceKit Data</h2>
+        <p>When you grant Lucciola access to FinanceKit:</p>
+        <ul>
+            <li>Transaction data is read from Apple Wallet on-device</li>
+            <li>Merchant names and amounts are processed locally to determine the correct category</li>
+            <li>The categorized transaction is sent exclusively to your self-hosted Firefly III server</li>
+            <li>No FinanceKit data is sent to us or any third party</li>
+            <li>You can revoke this access at any time in Settings > Privacy & Security > Finance</li>
+        </ul>
+
+        <h2>Local Storage</h2>
+        <ul>
+            <li><span class="highlight">iOS Keychain</span> — server credentials (encrypted by iOS)</li>
+            <li><span class="highlight">App Group (UserDefaults)</span> — widget cache (account balances, recent transactions) for displaying data in iOS widgets without network calls</li>
+            <li><span class="highlight">FinanceKit history token</span> — a sync cursor stored locally to track which transactions have already been processed</li>
+        </ul>
+        <p>All local storage is removed when you uninstall the app or use the "Disconnect" function.</p>
+
+        <h2>Network Communication</h2>
+        <p>Lucciola communicates exclusively with the Firefly III server URL you configure. All API calls use HTTPS. The app makes no network requests to any other endpoint.</p>
+
+        <h2>Children's Privacy</h2>
+        <p>Lucciola is not directed at children under 13. We do not knowingly collect information from children.</p>
+
+        <h2>Changes to This Policy</h2>
+        <p>If this policy changes, the updated version will be posted at this URL with a new effective date. Continued use of the app after changes constitutes acceptance.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this privacy policy? Open an issue on the <a href="https://github.com/miiraheart/lucciola-privacy/issues" rel="noopener">GitHub repository</a>.</p>
+
+        <div class="footer">
+            <p>Lucciola &middot; Privacy Policy &middot; Last updated March 16, 2026</p>
+        </div>
+    </div>
+</body>
+</html>
